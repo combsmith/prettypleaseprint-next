@@ -11,8 +11,9 @@ Notable changes. Every entry names a released version; deployments pin
   member the pass, the guest list, settings, mail and the audit log; **Make a
   member?** takes them away again. It asks for a fresh sign-in, signs the
   person out so their next sign-in has the new role, and is recorded as
-  `user.role_changed`. Every admin is told about every request, withdrawal and
-  comment from the person who asked; an admin's reply goes to that person only.
+  `user.role_changed`. Every admin is told about every request, comment and
+  withdrawal of a request still waiting on them (a declined one is not
+  announced) from the person who asked; an admin's reply goes to that person only.
   The app still names one admin, the oldest current one (the owner, until they
   are demoted).
   Nobody changes their own role, so there is always an admin left, even when
