@@ -57,7 +57,7 @@ More org standard workflows are not checks, but most of them act on their own:
 | --- | --- |
 | `dependabot-automerge.yml` | approves eligible Dependabot pull requests and turns on auto-merge |
 | `dependabot-rebase.yml` | updates Dependabot pull requests that are behind and merges the ready ones, with no human review |
-| `feature-ideation.yml` | posts feature ideas as Discussions, weekly and for a maintainer's new Idea; only its `project_context` is ours to edit |
+| `feature-ideation.yml` | posts feature ideas as Discussions, weekly and for a maintainer's new Idea; only its `project_context` and, optionally, its cron schedule are ours to edit |
 | `initiative-driver.yml` | hands the ready sub-issues of an epic labeled `initiative:auto` to `dev-lead`; adding that label is a maintainer's decision |
 | `add-to-project.yml` | tracks issues, and pull requests labeled `dev-lead`, on the org's Initiatives board |
 | `persona-mention.yml` | starts an org agent when a maintainer names its team handle in a comment, and on pull request events (opened, ready for review, reopened) for the agents that declare that surface |
