@@ -148,10 +148,17 @@ async function main() {
   await db.session.deleteMany();
   await db.invite.deleteMany();
   // The seeded owner is whoever ADMIN_EMAIL names. A killed run can leave them
-  // demoted (the race below), so put them back before clearing clients, or the
-  // cleanup deletes them and keeps the co-admin in their place.
+  // demoted (the race below), so restore their admin role before clearing clients,
+  // or the cleanup deletes them and keeps the co-admin in their place.
   const ownerEmail = (process.env.ADMIN_EMAIL ?? "").trim().toLowerCase();
-  if (ownerEmail) await db.user.updateMany({ where: { email: ownerEmail }, data: { role: "admin" } });
+  if (ownerEmail) {
+    // Find the seeded account by email, independently of their current role.
+    const seededUser = await db.user.findFirst({ where: { email: ownerEmail } });
+    if (seededUser) {
+      // Restore admin role before clearing client fixtures to preserve the account across reruns.
+      await db.user.update({ where: { id: seededUser.id }, data: { role: "admin" } });
+    }
+  }
   await db.user.deleteMany({ where: { role: "client" } });
   // Co-admins a killed run promoted (#129) and never put back.
   await db.user.deleteMany({ where: { role: "admin", email: { endsWith: "@office.example" } } });
