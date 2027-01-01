@@ -93,7 +93,7 @@ export default async function InvitesPage() {
         {ssoWords && (
           <div className="mb-[22px]">
             <Notice tone="warn">
-              {ssoWords("adminSso.ownerNotConnected", { name: sso?.name ?? ssoWords("waysIn.sso.defaultName") })}
+              {ssoWords("adminSso.youNotConnected", { name: sso?.name ?? ssoWords("waysIn.sso.defaultName") })}
             </Notice>
           </div>
         )}

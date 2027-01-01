@@ -150,7 +150,7 @@
     }
   },
   "adminSso": {
-    "ownerNotConnected": "Les mots de passe sont désactivés et vous n’avez pas associé {name}. Personne ne peut se connecter en tant que propriétaire de l’imprimante. Réactivez la connexion locale, associez {name} depuis votre page, puis désactivez-la à nouveau."
+    "youNotConnected": "Les mots de passe sont désactivés et vous n’avez pas associé {name}. Une fois cette session terminée, vous ne pourrez plus vous connecter. Réactivez la connexion locale, associez {name} depuis votre page, puis désactivez-la à nouveau."
   },
   "notification": {
     "storyUploaded": "{actor} a envoyé « {title} ».",

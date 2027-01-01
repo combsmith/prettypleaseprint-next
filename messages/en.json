@@ -150,7 +150,7 @@
     }
   },
   "adminSso": {
-    "ownerNotConnected": "Passwords are off and you have not connected {name}. Nobody can sign in as the printer owner. Turn local sign-in back on, connect {name} from your page, then turn it off again."
+    "youNotConnected": "Passwords are off and you have not connected {name}. Once this session ends, you will not be able to sign in again. Turn local sign-in back on, connect {name} from your page, then turn it off again."
   },
   "notification": {
     "storyUploaded": "{actor} uploaded “{title}”.",

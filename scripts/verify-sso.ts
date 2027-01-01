@@ -341,6 +341,22 @@ async function main() {
   check("and without an auth_time it is too old to count as fresh",
         Date.now() - ssoAuthenticatedAt({ iat: nowS }, Date.now()).getTime() > FRESH_AUTH_SECONDS * 1000);
 
+  section("the guest list's warning is about the admin reading it");
+
+  // With passwords off, it is shown to an admin who has not connected the
+  // provider. Since #129 another admin may have, and can still sign in. Held
+  // here word by word: the stack runs both ways in, so no page shows it.
+  const { catalogueFor, translatorFor } = await import("../src/i18n/catalogue");
+  const WARNING: Record<string, { says: string; not: RegExp }> = {
+    en: { says: "you will not be able to sign in again", not: /nobody|owner/i },
+    fr: { says: "vous ne pourrez plus vous connecter", not: /personne|propriétaire/i },
+  };
+  for (const [code, { says, not }] of Object.entries(WARNING)) {
+    const warning = translatorFor(await catalogueFor(code))("adminSso.youNotConnected", { name: "Example ID" });
+    check(`${code}: it says they will be locked out, not that everybody is`,
+          warning.includes("Example ID") && warning.includes(says) && !not.test(warning), warning);
+  }
+
   // ── against the running app ──────────────────────────────────────────────
   section("setup");
 

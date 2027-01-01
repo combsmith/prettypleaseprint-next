@@ -755,8 +755,9 @@ If you get the order wrong, three things say so:
 - **The `migrate` container's log**, where the set-password link would be:
   `!! … has not connected the provider. Nobody can sign in as the printer
   owner.` — and no link, because there is no password to set.
-- **The guest list** (`/admin/invites`), for an owner still signed in: a
-  warning that passwords are off and the provider is not connected.
+- **The guest list** (`/admin/invites`), for an admin still signed in who has
+  not connected the provider: a warning that they cannot sign in again once the
+  session ends. Another admin who has connected it does not see one.
 
 All three count only a link to the issuer configured *now*.
 
