@@ -41,9 +41,11 @@ Notable changes. Every entry names a released version; deployments pin
   `next` 15.5.29 → 15.5.31 for the eight advisories of 15 December
   (GHSA-v3w4-h9c5-whmh, GHSA-88fg-wmqf-r2vf, GHSA-7v27-pfr2-q832,
   GHSA-8887-pcm3-cj28, GHSA-v7pf-f7p7-pj9g, GHSA-rq6j-fh97-5944,
-  GHSA-4f2j-f7g9-g3gf, GHSA-ccxq-p9j9-rxm5); `nodemailer` 10.6.1 → 10.6.7
+  GHSA-4f2j-f7g9-g3gf, GHSA-ccxq-p9j9-rxm5); `nodemailer` 10.6.1 → 10.6.11
   (GHSA-2rr7-3r8j-j22f, GHSA-7j7x-qp4q-rwj3, GHSA-qmf5-h269-h7pm,
-  GHSA-w5r8-mmxv-957g); `next-intl` 4.16.2 → 4.17.5 (GHSA-xg96-vg5r-gpm6,
+  GHSA-w5r8-mmxv-957g, GHSA-f2c2-38w6-2hm2, GHSA-wwx8-gmvg-m95h,
+  GHSA-88gx-fmgj-xx9h, GHSA-x4pp-6hmm-9gm8, GHSA-ppgq-hq5v-jvjg);
+  `next-intl` 4.16.2 → 4.17.5 (GHSA-xg96-vg5r-gpm6,
   GHSA-xccw-x2vr-f6qm, GHSA-wwc5-pjwh-8r8x, GHSA-7xw8-3j9f-x635,
   GHSA-8xj9-697w-gg46, GHSA-j99w-3q5v-q2cw, GHSA-j58q-rphr-6j2w,
   GHSA-c642-j4jg-pf7h). Nothing to set; no migration.
