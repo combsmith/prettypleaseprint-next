@@ -11,9 +11,10 @@ Notable changes. Every entry names a released version; deployments pin
   member the pass, the guest list, settings, mail and the audit log; **Make a
   member?** takes them away again. It asks for a fresh sign-in, signs the
   person out so their next sign-in has the new role, and is recorded as
-  `user.role_changed`. Every admin is told about every request, comment and
-  withdrawal; the app still names one of them, the oldest current admin (the
-  owner, until they are demoted).
+  `user.role_changed`. Every admin is told about every request and withdrawal;
+  admins are told about comments that reach the ticket's requester. The app
+  still names one of them, the oldest current admin (the owner, until they are
+  demoted).
   Nobody changes their own role, so there is always an admin left, even when
   two demote each other at once. An admin cannot be suspended, or have their
   password reset from the guest list, until they are a member again. One

@@ -148,8 +148,9 @@ async function main() {
   await db.session.deleteMany();
   await db.invite.deleteMany();
   await db.user.deleteMany({ where: { role: "client" } });
-  // Co-admins a killed run promoted (#129) and never put back.
-  await db.user.deleteMany({ where: { role: "admin", email: { endsWith: "@office.example" } } });
+  // Co-admins a killed run promoted (#129) and never put back. Preserve the seeded admin.
+  const seededAdmin = await db.user.findFirst({ where: { role: "admin" }, orderBy: { createdAt: "asc" } });
+  await db.user.deleteMany({ where: { role: "admin", email: { endsWith: "@office.example" }, id: { not: seededAdmin?.id } } });
 
   const admin = await db.user.findFirst({ where: { role: "admin" }, orderBy: { createdAt: "asc" } });
   if (!admin) throw new Error("No admin — run npm run db:seed");
