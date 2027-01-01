@@ -151,7 +151,7 @@ async function main() {
   // demoted (the race below), so put them back before clearing clients, or the
   // cleanup deletes them and keeps the co-admin in their place.
   const ownerEmail = (process.env.ADMIN_EMAIL ?? "").trim().toLowerCase();
-  if (ownerEmail) await db.user.updateMany({ where: { email: ownerEmail, role: "client" }, data: { role: "admin" } });
+  if (ownerEmail) await db.user.updateMany({ where: { email: ownerEmail }, data: { role: "admin" } });
   await db.user.deleteMany({ where: { role: "client" } });
   // Co-admins a killed run promoted (#129) and never put back.
   await db.user.deleteMany({ where: { role: "admin", email: { endsWith: "@office.example" } } });
