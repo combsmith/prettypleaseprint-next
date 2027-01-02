@@ -130,7 +130,7 @@ export async function setPassword(
 
     // Everything else happened after the token was consumed. Put it back so
     // the person can correct the password they were just told to correct.
-    await restorePasswordSetupLink(parsed.data.token, user.id, expiresAt);
+    await restorePasswordSetupLink(parsed.data.token, user, expiresAt);
 
     switch (code) {
       case "PASSWORD_COMPROMISED":

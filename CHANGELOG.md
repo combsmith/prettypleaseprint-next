@@ -5,6 +5,26 @@ Notable changes. Every entry names a released version; deployments pin
 
 ## Unreleased
 
+### Added
+
+- **More than one admin** (#129). On the guest list, **Make an admin?** gives a
+  member the pass, the guest list, settings, mail and the audit log; **Make a
+  member?** takes them away again. It asks for a fresh sign-in, signs the
+  person out so their next sign-in has the new role, and is recorded as
+  `user.role_changed`. Every admin is told about every request, comment and
+  withdrawal of a request still waiting on them (a declined one is not
+  announced) from the person who asked; an admin's reply goes to that person only.
+  The app still names one admin, the oldest current one (the owner, until they
+  are demoted).
+  Nobody changes their own role, so there is always an admin left, even when
+  two demote each other at once. An admin cannot be suspended, or have their
+  password reset from the guest list, until they are a member again. One
+  migration drops the index that allowed a single admin. **Before rolling back
+  to v0.5.0, make the other admins members again, and leave as the one admin
+  the person `ADMIN_EMAIL` names** (or change `ADMIN_EMAIL` and `ADMIN_NAME` to
+  the one who remains) — see
+  [More than one admin](docs/deployment.md#more-than-one-admin).
+
 ### Changed
 
 - **The print-request track is in the reader's language** (#103, #135). The

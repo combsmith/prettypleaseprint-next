@@ -14,8 +14,8 @@ import { BOARD, storyRef } from "@/lib/scope";
  * *events* read `AuditEvent`. Mixing those up is how a log slowly turns into a
  * schema nobody meant to design.
  *
- * Everything is scoped to the printer owner by the page that calls it; these
- * functions are unscoped on purpose, because there is exactly one admin and
+ * Everything is scoped to the admins by the page that calls it; these functions
+ * are unscoped on purpose, because every admin sees the whole trail and
  * `/admin/audit` is the only caller.
  */
 

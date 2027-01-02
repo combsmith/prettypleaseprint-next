@@ -63,7 +63,7 @@ delivered mail out of Mailpit. Nothing is stubbed. It checks that:
 4. The link is single-use.
 5. A client gets 404 on the admin surface and cannot drive its actions.
 6. Posted `role`/`initials` are ignored.
-7. The database itself rejects a second admin.
+7. There is one admin to begin with, and a posted `role` does not make another.
 
 It is destructive — point it at a development database only.
 

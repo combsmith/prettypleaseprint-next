@@ -79,7 +79,7 @@ export async function readResetToken(token: string) {
 
   const user = await db.user.findUnique({
     where: { id: row.value },
-    select: { id: true, email: true, name: true, username: true },
+    select: { id: true, email: true, name: true, username: true, role: true },
   });
   return user ? { user, expiresAt: row.expiresAt } : null;
 }
@@ -94,18 +94,29 @@ export async function readResetToken(token: string) {
  * actually set, which is what "single use" was ever meant to mean.
  *
  * The expiry is the original one, so this extends nothing.
+ *
+ * Unless their role changed after the link was read: a promotion withdraws a
+ * member's link (`changeRole`), and this must not bring it back. An admin whose
+ * role is what it was, the seeded owner on their first password, keeps theirs.
  */
 export async function restorePasswordSetupLink(
   token: string,
-  userId: string,
+  user: { id: string; role: string },
   expiresAt: Date,
 ): Promise<void> {
   const identifier = resetIdentifier(token);
-  const stillThere = await db.verification.findFirst({
-    where: { identifier },
-    select: { id: true },
-  });
-  if (stillThere) return;
+  await db.$transaction(async (tx) => {
+    // The lock waits for a role change under way; a later one finds the link.
+    const [now] = await tx.$queryRaw<Array<{ role: string }>>`
+      SELECT "role"::text FROM "user" WHERE "id" = ${user.id} FOR UPDATE`;
+    if (now?.role !== user.role) return;
 
-  await db.verification.create({ data: { identifier, value: userId, expiresAt } });
+    const stillThere = await tx.verification.findFirst({
+      where: { identifier },
+      select: { id: true },
+    });
+    if (stillThere) return;
+
+    await tx.verification.create({ data: { identifier, value: user.id, expiresAt } });
+  });
 }

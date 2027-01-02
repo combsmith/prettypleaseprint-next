@@ -1,5 +1,5 @@
 /**
- * Bootstraps the single admin — the printer owner.
+ * Bootstraps the first admin — the printer owner.
  *
  * This is the one account that is not created by an invitation, because
  * somebody has to be able to send the first one. It is written straight
@@ -49,29 +49,40 @@ async function main() {
     );
   }
 
-  const existingAdmin = await db.user.findFirst({ where: { role: "admin" } });
-
-  if (existingAdmin && existingAdmin.email !== email) {
-    throw new Error(
-      `An admin already exists (${existingAdmin.email}). This app has exactly ` +
-        `one. To hand the printer over, change that user's email instead of ` +
-        `seeding a second admin — the database will reject it anyway.`,
+  // The printer owner is whoever ADMIN_EMAIL names. Since #129 there may be
+  // other admins, made on the guest list, so "an admin exists" is no longer a
+  // reason to stop: only an instance whose admins are all somebody else is
+  // refused — that is ADMIN_EMAIL changed by mistake, and seeding would make a
+  // stranger an admin. This runs on every deploy, so it must never fail on an
+  // instance the app itself put in a valid state.
+  const named = await db.user.findUnique({ where: { email } });
+  let admin;
+  if (!named) {
+    const existingAdmin = await db.user.findFirst({ where: { role: "admin" }, orderBy: { createdAt: "asc" } });
+    if (existingAdmin) {
+      throw new Error(
+        `An admin already exists (${existingAdmin.email}), and ADMIN_EMAIL names nobody here. ` +
+          `To hand the printer over, change that user's email, or make the new owner an admin ` +
+          `on the guest list — seeding does not create a second admin.`,
+      );
+    }
+    admin = await db.user.create({
+      data: { email, name, initials: initialsFor(name), role: "admin", emailVerified: true },
+    });
+  } else if (named.role !== "admin") {
+    // Made a member on the guest list by another admin, or ADMIN_EMAIL names
+    // a member. Either way roles are the app's to decide now: said, not
+    // changed, and their name left as they have it.
+    console.warn(
+      `ADMIN_EMAIL (${email}) is a member here, not an admin — made a member on the guest list, ` +
+        `or ADMIN_EMAIL names somebody else. Roles are left as they are.`,
     );
+    admin = named;
+  } else {
+    admin = await db.user.update({ where: { id: named.id }, data: { name, initials: initialsFor(name) } });
   }
 
-  const admin = await db.user.upsert({
-    where: { email },
-    update: { name, initials: initialsFor(name) },
-    create: {
-      email,
-      name,
-      initials: initialsFor(name),
-      role: "admin",
-      emailVerified: true,
-    },
-  });
-
-  console.info(`Printer owner ready: ${admin.name} <${admin.email}>`);
+  if (admin.role === "admin") console.info(`Printer owner ready: ${admin.name} <${admin.email}>`);
 
   // The default benefits (tip options). Idempotent and non-destructive: an
   // upsert per label with an empty update, so a re-run (the migrator runs the
@@ -93,6 +104,10 @@ async function main() {
     });
   }
   console.info(`Benefits ready: ${DEFAULT_BENEFITS.length} default tip(s) present.`);
+
+  // The rest is the owner's way in. A member has theirs already, and a link that
+  // sets their password does not belong in the log of every deploy.
+  if (admin.role !== "admin") return;
 
   // Where local sign-in is off there is no password to set, and the link below
   // would lead to a page that says so. The owner gets in through the provider —
