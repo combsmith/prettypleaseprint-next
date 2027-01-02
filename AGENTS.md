@@ -51,6 +51,18 @@ standard, not the copy. The one exception is `sonarcloud.yml`, which adds a
 `coverage` job (its header says so and follows the reference in the standard).
 Never skip, weaken or exempt a check to get to green.
 
+More org standard workflows are not checks, but most of them act on their own:
+
+| Workflow | What it does |
+| --- | --- |
+| `dependabot-automerge.yml` | not here yet: added later, waiting for an update to the shared org workflow |
+| `dependabot-rebase.yml` | not here yet: added later, waiting for an update to the shared org workflow |
+| `feature-ideation.yml` | posts feature ideas as Discussions, weekly and for a maintainer's new Idea; only its `project_context` and, optionally, its cron schedule are ours to edit |
+| `initiative-driver.yml` | hands the ready sub-issues of an epic labeled `initiative:auto` to `dev-lead`; adding that label is a maintainer's decision |
+| `add-to-project.yml` | tracks issues, and pull requests labeled `dev-lead`, on the org's Initiatives board |
+| `persona-mention.yml` | starts an org agent when a maintainer names its team handle in a comment, and on pull request events (opened, ready for review, reopened) for the agents that declare that surface |
+| `copilot-setup-steps.yml` | prepares the Copilot cloud agent's environment; its install steps are ours and follow `ci.yml` |
+
 ## Local Development Commands
 
 - Install: `npm ci && npx prisma generate` (Node 22, as in CI)
